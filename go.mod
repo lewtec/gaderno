@@ -8,9 +8,9 @@ require (
 	github.com/go-zeromq/zmq4 v0.17.0
 	github.com/google/go-cmp v0.7.0
 	github.com/google/uuid v1.6.0
-	github.com/gorilla/websocket v1.5.3
+	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
 	github.com/lewtec/lewkit v0.0.0-20261130004055-2f95f3ff1199
-	github.com/reearth/ygo v1.56.0
+	github.com/reearth/ygo v1.58.0
 	github.com/stretchr/testify v1.12.1
 )
 
