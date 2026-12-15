@@ -17,14 +17,14 @@ func init() {
 }
 
 func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 	// lewkit release run executes this binary with no arguments.
 	// Packaged hosts set ELETROCROMO_NO_UI and exec the same binary.
 	if cli.HostLaunch(os.Args[1:]) {
-		entry.Main(cli.RunHost)
+		entry.Main(ctx, cli.RunHost)
 		return
 	}
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
 	if err := cli.Execute(ctx); err != nil {
 		slog.Error(err.Error())
 		os.Exit(1)
