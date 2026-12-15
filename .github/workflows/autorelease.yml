@@ -1,5 +1,9 @@
 name: Autorelease
 
+concurrency:
+  group: autorelease-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   push:
     branches:
@@ -67,18 +71,13 @@ jobs:
           body: |
             Changes caused from update scripts
 
-      - name: Stop if a pull request was created
-        if: github.event_name != 'pull_request'
-        env:
-          PR_NUMBER: ${{ steps.pr_create.outputs.pull-request-number }}
+      - name: Note if a pull request was created
+        if: github.event_name != 'pull_request' && steps.pr_create.outputs.pull-request-number != ''
         run: |
-          if [[ -n "$PR_NUMBER" ]]; then
-            echo "The update scripts changed something and a PR was created. Giving up deploy." >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
+          echo "The update scripts changed something and a PR was created. Giving up deploy." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Release
-        if: github.event.inputs.new_version != '' && github.event_name != 'pull_request'
+        if: github.event.inputs.new_version != '' && github.event_name != 'pull_request' && steps.pr_create.outputs.pull-request-number == ''
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEW_VERSION: ${{ github.event.inputs.new_version }}
