@@ -1,0 +1,34 @@
+{
+  "dependencies": [
+    {
+      "kind": "tool",
+      "ref": "github:golangci/golangci-lint",
+      "depName": "golangci/golangci-lint",
+      "currentValue": "v2.16.0",
+      "datasource": "github-releases"
+    },
+    {
+      "kind": "tool",
+      "ref": "github:rhysd/actionlint",
+      "depName": "rhysd/actionlint",
+      "currentValue": "v1.7.12",
+      "datasource": "github-releases"
+    },
+    {
+      "kind": "tool",
+      "ref": "mise:go:golang.org/x/vuln/cmd/govulncheck",
+      "depName": "",
+      "currentValue": "1.11.0",
+      "datasource": ""
+    },
+    {
+      "kind": "tool",
+      "ref": "registry:biome",
+      "depName": "biomejs/biome",
+      "currentValue": "2.6.11",
+      "datasource": "github-releases",
+      "versioning": "semver",
+      "extractVersion": "^@biomejs/biome@(?\u003cversion\u003e\\d+\\.\\d+\\.\\d+)$"
+    }
+  ]
+}
